@@ -3,16 +3,25 @@
     <h2>Songlist</h2>
     <div class="row">
         <div class="column left"> 
-            <h3>Sign <a href="{{ url_for('sign') }}">here</a></h3>
+            <h3>Sign here</h3>
+            <form method=post>
+                <p class="heading">Song Name: <input type=text name=song></p>
+                <p class="heading">Genre: <input type=text name=genre></p>
+                <p class="heading">Performer: <input type=text name=performer></p>
+                <p class="heading">Writer: <input type=text name=writer></p>
+                <p class="heading">Date released: <input type=text name=date_released></p>
+                <p class="heading">Rating: <input type=text name=rating></p>
+                <p class="heading">URL: <input type=text name=url></p>
+                <p class="heading">Lyrics: 	<textarea rows=5 cols=50 name=lyrics></textarea></p></p>
+                <p class="heading"><input type=submit value=Sign></p>
+            </form>
         </div>
 
         <div class="column right"> 
             <h3>Entries</h3>
             {% for entry in entries %}
                 <p class=entry>
-                    {{ entry.name }} &lt;{{ entry.email }}&gt;
-                <br>signed on {{ entry.signed_on }}<br>
-                {{ entry.message }}
+                    {{ entry.song }} {{ entry.genre }} {{ entry.performer }} {{ entry.writer }} {{ entry.date_released}} {{ entry.rating}} {{ entry.url}} {{ entry.lyrics}}
                 </p>
             {% endfor %}
         </div>

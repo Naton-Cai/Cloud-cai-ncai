@@ -6,11 +6,11 @@ class Model():
         """
         pass
 
-    def insert(self, song, title, genre, performer, writer, date, lyrics, rating, url):
+    def insert(self, song, genre, performer, writer, date, lyrics, rating, url):
         """
         Inserts entry into database
-        :param Song: String
-        :param title: String
+        :param song: String
+        :param genre: String
         :param Performer: String
         :param Writer: String
         :param Date: String

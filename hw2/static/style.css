@@ -20,7 +20,7 @@
 body       { font-family: "Helvetica", sans-serif; font-size: 20px; color: var(--text-color); background: var(--bg-color);}
 a, h1, h2  { color: var(--text-color); }
 form       { margin:.1em auto; padding:.1em; width: 400px; border: 1px }
-.heading  { font-weight: bold; }
+.heading  { font-weight: bold; float: right;}
 .page      { margin:.1em auto; padding:.1em; }
 .entry     { margin-bottom: 2em; padding-bottom: 2em; border-bottom: 1px solid var(--entry-color); }
 .column { float: left; height: 100%; padding: 1em; background: var(--entry-color);}
