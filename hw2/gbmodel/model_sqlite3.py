@@ -10,7 +10,7 @@ Data is stored in a SQLite database that looks something like the following:
 
 This can be created with the following SQL (see bottom of this file):
 
-    create table guestbook (name text, email text, signed_on date, message);
+    create table songlist (name text, email text, signed_on date, message);
 
 """
 from datetime import date
@@ -24,35 +24,40 @@ class model(Model):
         connection = sqlite3.connect(DB_FILE)
         cursor = connection.cursor()
         try:
-            cursor.execute("select count(rowid) from guestbook")
+            cursor.execute("select count(rowid) from songlist")
         except sqlite3.OperationalError:
-            cursor.execute("create table guestbook (Song, title, Genre, Performer, Writer, Date, lyrics, rating, URL)")
+            cursor.execute("create table songlist (song, title, genre, performer, writer, date_released, lyrics, rating, url)")
         cursor.close()
 
     def select(self):
         """
         Gets all rows from the database
-        Each row contains: name, email, date, message
+        Each row contains: song, title, genre, performer, writer, date_released, lyrics, rating, url
         :return: List of lists containing all rows of database
         """
         connection = sqlite3.connect(DB_FILE)
         cursor = connection.cursor()
-        cursor.execute("SELECT * FROM guestbook")
+        cursor.execute("SELECT * FROM songlist")
         return cursor.fetchall()
 
-    def insert(self, name, email, message):
+    def insert(self, song, title, genre, performer, writer, date, lyrics, rating, url):
         """
         Inserts entry into database
-        :param name: String
-        :param email: String
-        :param message: String
+        :param Song: String
+        :param title: String
+        :param Performer: String
+        :param Writer: String
+        :param Date: String
+        :param lyrics: String
+        :param rating: String
+        :param URL: String
         :return: True
         :raises: Database errors on connection and insertion
         """
-        params = {'name':name, 'email':email, 'date':date.today(), 'message':message}
+        params = {'song': song, 'title': title, 'genre': genre, 'perfromer': performer, 'writer': writer, 'date': date, 'lyrics': lyrics, 'rating': rating, 'url': url}
         connection = sqlite3.connect(DB_FILE)
         cursor = connection.cursor()
-        cursor.execute("insert into guestbook (name, email, signed_on, message) VALUES (:name, :email, :date, :message)", params)
+        cursor.execute("insert into guestbook (song, title, genre, performer, writer, date_released, lyrics, rating, url) VALUES (:song, :title, :genre, :performer, :writer, :date, :lyrics, :rating, :url)", params)
 
         connection.commit()
         cursor.close()

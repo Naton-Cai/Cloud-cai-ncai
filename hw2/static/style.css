@@ -1,5 +1,6 @@
-
-
+:root{--bg-color: rgb(64, 64, 76);
+    --text-color: rgb(231, 229, 238);
+    --entry-color: rgb(95, 95, 116);}
 @media (prefers-color-scheme: dark) {
     :root{
         --bg-color: rgb(64, 64, 76);
@@ -20,7 +21,11 @@ body       { font-family: "Helvetica", sans-serif; font-size: 20px; color: var(-
 a, h1, h2  { color: var(--text-color); }
 form       { margin:.1em auto; padding:.1em; width: 400px; border: 1px }
 .heading  { font-weight: bold; }
-.page      { margin:.1em auto; padding:.1em; width: 504px; }
+.page      { margin:.1em auto; padding:.1em; }
 .entry     { margin-bottom: 2em; padding-bottom: 2em; border-bottom: 1px solid var(--entry-color); }
+.column { float: left; height: 100%; padding: 1em; background: var(--entry-color);}
+.left { width: 30%; border-right: 2px solid var(--text-color);}
+.right { width: 70%;}
+.row{display: flex; height: 100%; border-top: 2px solid var(--text-color)}
 input[type=text] { margin: .5em 0; padding: .5em; font-size: 12px; color: var(--entry-color); width: 200px;}
 input[type=textarea] { margin: .5em 0; padding: .5em; font-size: 12px; color: var(--entry-color); width: 200px;}
