@@ -21,3 +21,9 @@ class Model():
         :raises: Database errors on connection and insertion
         """
         pass
+
+    def delete(self, song):
+        """
+        Deletes an entry from the database
+        :param song: String
+        """

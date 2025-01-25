@@ -54,11 +54,23 @@ class model(Model):
         :raises: Database errors on connection and insertion
         """
         params = {'song': song, 'genre': genre, 'performer': performer, 'writer': writer, 'date': date, 'lyrics': lyrics, 'rating': rating, 'url': url}
-        print(genre)
         connection = sqlite3.connect(DB_FILE)
         cursor = connection.cursor()
         cursor.execute("insert into songlist (song, genre, performer, writer, date_released, lyrics, rating, url) VALUES (:song, :genre, :performer, :writer, :date, :lyrics, :rating, :url)", params)
-
         connection.commit()
         cursor.close()
         return True 
+
+    def delete(self, song):
+        """
+        Deletes an entry from the database
+        :param song: String
+        """
+   
+        connection = sqlite3.connect(DB_FILE)
+        cursor = connection.cursor()
+        params = {'song': song,}
+        cursor.execute("DELETE FROM songlist WHERE song=:song", params)
+        connection.commit()
+        cursor.close()
+        return True
