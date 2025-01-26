@@ -50,7 +50,7 @@ class model(Model):
         :param lyrics: String
         :param rating: String
         :param URL: String
-        :return: True
+        :return: None
         :raises: Database errors on connection and insertion
         """
         params = {'song': song, 'genre': genre, 'performer': performer, 'writer': writer, 'date': date, 'lyrics': lyrics, 'rating': rating, 'url': url}
@@ -59,12 +59,14 @@ class model(Model):
         cursor.execute("insert into songlist (song, genre, performer, writer, date_released, lyrics, rating, url) VALUES (:song, :genre, :performer, :writer, :date, :lyrics, :rating, :url)", params)
         connection.commit()
         cursor.close()
-        return True 
+        return None
 
+    #remove all song entries from songlist with the same name as "song"
     def delete(self, song):
         """
         Deletes an entry from the database
         :param song: String
+        :return: None
         """
    
         connection = sqlite3.connect(DB_FILE)
@@ -73,4 +75,4 @@ class model(Model):
         cursor.execute("DELETE FROM songlist WHERE song=:song", params)
         connection.commit()
         cursor.close()
-        return True
+        return None

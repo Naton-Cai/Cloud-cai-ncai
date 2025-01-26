@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block content %}
-<h3>Entries</h3>   <h3> <a href="{{ url_for('submit')}}">>New Song</a></h3>
+<div class="row">
 {% for entry in entries %}
     <div class=entry>
         <p>
@@ -10,9 +10,9 @@
         </p>     
         <details><summary>Lyrics <a href={{ entry.url }}> URL </a></summary>  <p>{{ entry.lyrics }}</p></details> 
         <form method="POST">
-        <p><input name=song type=hidden value="{{entry.song}}"><input type=submit value=Delete></p>
+        <input name=song type=hidden value="{{entry.song}}"><input type=submit value=Delete>
         </form>
     </div>
     {% endfor %}
-
+</div>
 {% endblock %}

@@ -26,4 +26,5 @@ class Model():
         """
         Deletes an entry from the database
         :param song: String
+        :return: None
         """
