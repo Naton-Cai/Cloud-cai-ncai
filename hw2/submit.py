@@ -8,7 +8,7 @@ class Submit(MethodView):
     
     def post(self):
         """
-        Accepts POST requests, and processes the forms;
+        Accepts POST requests, and processes the forms then inserts them into the database;
         """
         model = gbmodel.get_model()
         model.insert(request.form['song'], request.form['genre'], request.form['performer'], request.form['writer'], request.form['date_released'], request.form['lyrics'], request.form['rating'], request.form['url'])

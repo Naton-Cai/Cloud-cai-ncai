@@ -1,20 +1,15 @@
 {% extends "layout.html" %}
 {% block content %}
-<div class="row">
-        <h3 text-align: center;>New Song</h3>
-        <form method="POST">
-            <p class="heading">Song Name: <input type=text name=song></p>
-            <p class="heading">Genre: <input type=text name=genre></p>
-            <p class="heading">Performer: <input type=text name=performer></p>
-            <p class="heading">Writer: <input type=text name=writer></p>
-            <p class="heading">Date released: <input type=text name=date_released></p>
-            <p class="heading">Rating: <input type=text name=rating></p>
-            <p class="heading">URL: <input type=text name=url></p>
-            <p class="heading">Lyrics: 	<textarea rows=5 cols=50 name=lyrics></textarea></p></p>
-            <p class="heading"><input type=submit value=Sign></p>
-        </form>
-            
-
-    </div>
-</div>
+    <h2>New Song</h2>
+    <form method="POST">
+        <p class="heading">Song Name: <input type=text name=song></p>
+        <p class="heading">Genre: <input type=text name=genre></p>
+        <p class="heading">Performer: <input type=text name=performer></p>
+        <p class="heading">Writer: <input type=text name=writer></p>
+        <p class="heading">Date released: <input type=text name=date_released></p>
+        <p class="heading">Rating: <input type=text name=rating></p>
+        <p class="heading">URL: <input type=text name=url></p>
+        <p class="heading">Lyrics: 	<textarea rows=5 cols=50 name=lyrics></textarea></p></p>
+        <p class="heading"><input type=submit value=Sign></p>
+    </form>
 {% endblock %}

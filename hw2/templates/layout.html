@@ -2,11 +2,11 @@
 <html>
 <title>My Songs</title>
 <link rel=stylesheet type=text/css href="{{ url_for('static', filename='style.css') }}">
-<h3 class="header"><a href="{{ url_for('home')}}">Home</a></h3>
-<h3 class="header"><a href="{{ url_for('index')}}">Entries</a></h3>
-<h3 class="header"> <a href="{{ url_for('submit')}}">New Song</a></h3>
+<h2 class="header"><a href="{{ url_for('home')}}">Home</a></h2>
+<h2 class="header"><a href="{{ url_for('index')}}">Entries</a></h2>
+<h2 class="header"> <a href="{{ url_for('submit')}}">New Song</a></h2>
 <div style="clear:both;"></div>
-<div class=page>
+<div class=row>
     {% block content %}
     {% endblock %}
 </div>

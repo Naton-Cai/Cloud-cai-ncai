@@ -62,17 +62,23 @@ class model(Model):
         return None
 
     #remove all song entries from songlist with the same name as "song"
-    def delete(self, song):
+    def delete(self, song,genre, performer, writer, date, lyrics, rating, url):
         """
         Deletes an entry from the database
-        :param song: String
+        :param Song: String
+        :param Performer: String
+        :param Writer: String
+        :param Date: String
+        :param lyrics: String
+        :param rating: String
+        :param URL: String
         :return: None
         """
    
         connection = sqlite3.connect(DB_FILE)
         cursor = connection.cursor()
-        params = {'song': song,}
-        cursor.execute("DELETE FROM songlist WHERE song=:song", params)
+        params = {'song': song, 'genre': genre, 'performer': performer, 'writer': writer, 'date': date, 'lyrics': lyrics, 'rating': rating, 'url': url}
+        cursor.execute("DELETE FROM songlist WHERE song=:song AND genre=:genre AND performer=:performer AND writer=:writer AND date_released=:date AND lyrics=:lyrics AND rating=:rating AND url=:url", params)
         connection.commit()
         cursor.close()
         return None
