@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+{% for entry in entries %}
+    <div class=entry>
+        <p>
+        Song Title: {{ entry.song }} <br>
+        Genre: {{ entry.genre }} 
+        Performer: {{ entry.performer }} 
+        Writer: {{ entry.writer }} <br>
+        Release Date: {{ entry.date_released }} 
+        Rating: {{ entry.rating }} 
+        </p>     
+        <details><summary>Lyrics <a href={{ entry.url }}> URL </a></summary>  <p>{{ entry.lyrics }}</p></details> 
+
+        <form method="POST">
+            <input type=hidden name=song value="{{entry.song}}">
+            <input type=hidden name=genre value="{{entry.genre}}">
+            <input type=hidden  name=performer value="{{entry.performer}}">
+            <input type=hidden  name=writer value="{{entry.writer}}">
+            <input type=hidden  name=date_released value="{{entry.date_released}}">
+            <input type=hidden  name=rating value="{{entry.rating}}">
+            <input type=hidden  name=url value="{{entry.url}}">
+            <input type=hidden  name=lyrics value="{{entry.lyrics}}">
+
+            <input type=submit value=Delete>
+        </form>
+    </div>
+{% endfor %}
+{% endblock %}
