@@ -60,3 +60,7 @@ class model(Model):
         self.client.put(rev)
         return True
     
+    def delete(self, key):
+        client = datastore.Client()
+        print(key)
+        #client.delete(key)
