@@ -31,8 +31,7 @@ def from_datastore(entity):
         return None
     if isinstance(entity, list):
         entity = entity.pop()
-    #print(entity.key)
-    return [entity['song'],entity['genre'],entity['performer'],entity['writer'],entity['date'],entity['lyrics'],entity['rating'],entity['url'], entity.key]
+    return [entity['song'],entity['genre'],entity['performer'],entity['writer'],entity['date'],entity['lyrics'],entity['rating'],entity['url'], entity.key.id]
 
 
 class model(Model):
@@ -60,7 +59,7 @@ class model(Model):
         self.client.put(rev)
         return True
     
-    def delete(self, key):
-        client = datastore.Client()
-        print(key)
-        #client.delete(key)
+    def delete(self, keyid):
+        print(keyid)
+        key = self.client.key('Songlist', int(keyid))
+        self.client.delete(key)

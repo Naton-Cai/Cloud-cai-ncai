@@ -5,7 +5,7 @@ import gbmodel
 class Index(MethodView):
     def get(self):
         model = gbmodel.get_model()
-        entries = [dict(song=row[0], genre=row[1], performer=row[2], writer=row[3], date_released=row[4],lyrics=row[5],rating=row[6], url=row[7], id=row[8] ) for row in model.select()]
+        entries = [dict(song=row[0], genre=row[1], performer=row[2], writer=row[3], date_released=row[4],lyrics=row[5],rating=row[6], url=row[7], key=row[8] ) for row in model.select()]
         return render_template('index.html',entries=entries)
     
     def post(self):
@@ -14,6 +14,6 @@ class Index(MethodView):
         """
         model = gbmodel.get_model()
         model.delete(request.form['key'])
-        entries = [dict(song=row[0], genre=row[1], performer=row[2], writer=row[3], date_released=row[4],lyrics=row[5],rating=row[6], url=row[7], id=row[8]) for row in model.select()]
+        entries = [dict(song=row[0], genre=row[1], performer=row[2], writer=row[3], date_released=row[4],lyrics=row[5],rating=row[6], url=row[7], key=row[8]) for row in model.select()]
         return render_template('index.html',entries=entries)
     
