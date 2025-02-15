@@ -3,6 +3,8 @@ from flask.views import MethodView
 import gbmodel
 
 class Index(MethodView):
+
+    #recieves all the entries in the datastore
     def get(self):
         model = gbmodel.get_model()
         entries = [dict(song=row[0], genre=row[1], performer=row[2], writer=row[3], date_released=row[4],lyrics=row[5],rating=row[6], url=row[7], key=row[8] ) for row in model.select()]

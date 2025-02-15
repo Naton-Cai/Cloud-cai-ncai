@@ -43,6 +43,7 @@ class model(Model):
         entities = list(map(from_datastore,query.fetch()))
         return entities
 
+    #inserts a new entity
     def insert(self,song, genre, performer, writer, date, lyrics, rating, url):
         key = self.client.key('Songlist')
         rev = datastore.Entity(key)
@@ -59,6 +60,7 @@ class model(Model):
         self.client.put(rev)
         return True
     
+    #deletes from the datastore based on the numerical id of the entity
     def delete(self, keyid):
         print(keyid)
         key = self.client.key('Songlist', int(keyid))
