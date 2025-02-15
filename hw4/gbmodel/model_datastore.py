@@ -31,12 +31,13 @@ def from_datastore(entity):
         return None
     if isinstance(entity, list):
         entity = entity.pop()
-    return [entity['song'],entity['genre'],entity['performer'],entity['writer'],entity['date'],entity['lyrics'],entity['rating'],entity['url']]
+    #print(entity.key)
+    return [entity['song'],entity['genre'],entity['performer'],entity['writer'],entity['date'],entity['lyrics'],entity['rating'],entity['url'], entity.key]
 
 
 class model(Model):
     def __init__(self):
-        self.client = datastore.Client('cloud-Cai-ncai')
+        self.client = datastore.Client('cloud-cai-ncai')
 
     def select(self):
         query = self.client.query(kind = 'Songlist')
