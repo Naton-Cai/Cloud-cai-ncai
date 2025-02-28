@@ -1,0 +1,131 @@
+# Copyright 2016 Google Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+from google.cloud import datastore
+
+def from_datastore(entity):
+    """Converts a Datastore entity into the expected application format.
+
+    Google Cloud Datastore typically returns entities in the following format:
+        [Entity{key: (kind, id), prop: val, ...}]
+
+    This function extracts relevant properties and returns them as a list in the following order:
+        [StoreName, StoreDesc, StoreKeepName, StoreKeepDesc, Gold, StoreID]
+
+    Args:
+        entity (google.cloud.datastore.entity.Entity or list): A Datastore entity 
+        representing a store, or a list of entities.
+
+    Returns:
+        list or None: A list containing:
+            - StoreName (str): The name of the store.
+            - StoreDesc (str): A description of the store.
+            - StoreKeepName (str): The name of the storekeeper.
+            - StoreKeepDesc (str): A description of the storekeeper.
+            - Gold (str/int): The amount of gold available in the store.
+            - StoreID (int): The unique identifier of the store.
+        Returns None if the entity is not found.
+    """
+    if not entity:
+        return None
+    if isinstance(entity, list):
+        entity = entity.pop()
+    return [entity['StoreName'],entity['StoreDesc'],entity['StoreKeepName'],entity['StoreKeepDesc'],entity['Gold'], entity.key.id]
+
+
+class storemodel():
+    def __init__(self):
+        self.client = datastore.Client('cloud-cai-ncai')
+
+    def select(self):
+        query = self.client.query(kind = 'StoreList')
+        entities = list(map(from_datastore,query.fetch()))
+        return entities
+
+    #inserts a new entity
+    def insert(self, StoreName, StoreDesc, StoreKeepName, StoreKeepDesc, Gold):
+        """
+        Inserts a new store entry into the database.
+
+        Args:
+            StoreName (str): The name of the store.
+            StoreDesc (str): A description of the store.
+            StoreKeepName (str): The name of the storekeeper.
+            StoreKeepDesc (str): A description of the storekeeper.
+            Gold (str): The amount of gold available in the store.
+            URL (str): An optional URL related to the store.
+
+        Returns:
+            None
+
+        Raises:
+            DatabaseError: If there is an issue with the database connection or insertion.
+        """
+        key = self.client.key('StoreList')
+        rev = datastore.Entity(key)
+        rev.update( {
+            'StoreName': StoreName, 
+            'StoreDesc': StoreDesc, 
+            'StoreKeepName': StoreKeepName, 
+            'StoreKeepDesc': StoreKeepDesc, 
+            'Gold': Gold, 
+            })
+        self.client.put(rev)
+        return True
+    
+    #deletes from the datastore based on the numerical id of the entity
+    def delete(self, keyid):
+        """
+        Deletes an entry from the database
+        :param keyid: String
+        :return: None
+        """
+        key = self.client.key('StoreList', int(keyid))
+        self.client.delete(key)
+
+    def update(self, keyid, StoreName, StoreDesc, StoreKeepName, StoreKeepDesc, Gold):
+        """
+        Updates an existing store entry in the database.
+
+        Args:
+            keyid (int or str): The unique identifier (key) of the store entry to be updated.
+            StoreName (str, optional): The new name of the store. Defaults to None.
+            StoreDesc (str, optional): The new description of the store. Defaults to None.
+            StoreKeepName (str, optional): The new name of the storekeeper. Defaults to None.
+            StoreKeepDesc (str, optional): The new description of the storekeeper. Defaults to None.
+            Gold (str, optional): The new amount of gold available in the store. Defaults to None.
+
+        Returns:
+            bool: True if the update was successful, False otherwise.
+
+        Raises:
+            DatabaseError: If there is an issue with the database connection or update.
+        """
+        # Retrieve the entity based on the key
+        key = self.client.key('StoreList', int(keyid))
+        entity = self.client.get(key)
+
+        if not entity:
+            # If the entity doesn't exist, return False
+            return False
+        
+        entity['StoreName'] = StoreName
+        entity['StoreDesc'] = StoreDesc
+        entity['StoreKeepName'] = StoreKeepName
+        entity['StoreKeepDesc'] = StoreKeepDesc
+        entity['Gold'] = Gold
+
+        # Save the updated entity back to Datastore
+        self.client.put(entity)
+        return True

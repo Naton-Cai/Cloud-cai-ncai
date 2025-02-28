@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>New Store</h2>
+    <form class ="entryform" method="POST">
+        <p class="heading">Store Name: <input type=text name=StoreName></p>
+        <p class="heading">Description: <textarea rows=5 cols=50 name=StoreDesc></textarea></p></p>
+        <p class="heading">Storekeeper Name: <input type=text name=StoreKeepName></p>
+        <p class="heading">Description: <textarea rows=5 cols=50 name=StoreKeepDesc></textarea></p></p>
+        <p><b>Starting Gold:</b> <input type=number name=Gold></p>
+        <p class="heading"><input  type=submit value=Sign></p>
+    </form>
+{% endblock %}

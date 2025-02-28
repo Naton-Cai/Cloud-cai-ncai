@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+<title>D&D Store Manager</title>
+<link rel=stylesheet type=text/css href="{{ url_for('static', filename='style.css') }}">
+<h2 class="header"><a href="{{ url_for('home')}}">Home</a></h2>
+<h2 class="header"> <a href="{{ url_for('new_store')}}">New Store</a></h2>
+<div style="clear:both;"></div>
+<div class=row>
+    {% block content %}
+    {% endblock %}
+</div>
+</html>

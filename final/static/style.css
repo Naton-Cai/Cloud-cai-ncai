@@ -1,0 +1,34 @@
+:root{--bg-color: rgb(64, 64, 76);
+    --text-color: rgb(231, 229, 238);
+    --entry-color: rgb(95, 95, 116);}
+@media (prefers-color-scheme: dark) {
+    :root{
+        --bg-color: rgb(64, 64, 76);
+        --text-color: rgb(231, 229, 238);
+        --entry-color: rgb(95, 95, 116);
+    }
+    }
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg-color: rgb(253, 253, 253);
+        --text-color: rgb(29, 29, 29);
+        --entry-color: #777;
+    }
+}   
+
+body       { font-family: "Helvetica", sans-serif; font-size: 20px; color: var(--text-color); background: var(--bg-color);}
+a, h1, h2  { color: var(--text-color); font-weight: bold;}
+.entryform       { margin:.1em auto; padding:.1em; width: 400px; border: 1px }
+.heading  { font-weight: bold; float:right}
+.header {margin:.1em auto; padding:.3em; font-weight: bold; float:left}
+.headerbox{ border-bottom: 2px solid var(--text-color); float:left; width: 100%;}
+.page      { margin:.1em auto; padding:.1em; }
+.entry     { margin-bottom: .2em; padding-bottom: .2em; border-bottom: 2px solid var(--text-color); font-size:medium}
+.column { float: left; height: 100%; padding: 1em; background: var(--entry-color);}
+.linebreak {border-right: 2px solid var(--text-color)}
+.row{ height: 100%; border-top: 2px solid var(--text-color)}
+.details{float: left;}
+input[type=text] { margin: .5em 0; padding: .5em; font-size: 12px; color: var(--entry-color); width: 300px;}
+input[type=textarea] { margin: .5em 0; padding: .5em; font-size: 12px; color: var(--entry-color); width: 300px;}
+

@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1> Stores </h1>
+    {% for entry in entries %}
+        <div class=entry>
+            <p><b> Store Name:</b> {{ entry.StoreName }}<br>
+            <b>Store Description:</b> {{ entry.StoreDesc }}</p> <br>
+            <p><b>Storekeeper:</b> {{ entry.StoreKeepName }} <br>
+            <b>Storekeeper Description:</b> {{ entry.StoreKeepDesc }} <br></p>
+            <b>Gold:</b> {{ entry.Gold }}
+
+            <form method="POST">
+                <input type="hidden" name="action" value="Delete">
+                <input type=hidden  name=key value="{{entry.key}}">
+                <input type=submit value=Delete>
+            </form>
+
+            <form method="POST">
+                <input type="hidden" name="action" value="Update">
+                <input type=hidden  name=key value="{{entry.key}}">
+                <input type="hidden" name="StoreName" value="{{entry.StoreName}}">
+                <input type="hidden" name="StoreDesc" value="{{entry.StoreDesc}}">
+                <input type="hidden" name="StoreKeepName" value="{{entry.StoreKeepName}}">
+                <input type="hidden" name="StoreKeepDesc" value="{{entry.StoreKeepDesc}}">
+                <input type="hidden" name="Gold" value="{{ entry.Gold }}">
+                <input type=submit value=Update>
+            </form>
+        </div>
+    {% endfor %}
+{% endblock %}

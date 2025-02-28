@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>Update Store</h2>
+    <form class="entryform" method="POST">
+        <p class="heading">Store Name: <input type=text value="{{StoreName}}" name=StoreName></p>
+        <p class="heading">Description: <textarea rows=5 cols=50 name=StoreDesc>{{StoreDesc}}</textarea></p>
+        <p class="heading">Storekeeper Name: <input type=text value= "{{StoreKeepName}}" name=StoreKeepName></p>
+        <p class="heading">Description: <textarea rows=5 cols=50 name=StoreKeepDesc>{{StoreKeepDesc}}</textarea></p>
+        <p><b>Starting Gold: <input type=number value={{Gold}} name=Gold></b></p>
+        <input type=hidden  name=key value={{key}}>
+        <p class="heading"><input type=submit value=Sign></p>
+    </form>
+{% endblock %}
