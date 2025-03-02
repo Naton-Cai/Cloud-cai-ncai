@@ -49,4 +49,12 @@ class ItemModel():
         key = self.client.key('ItemList', int(keyid))
         self.client.delete(key)
 
-    
+    #deletes all entries with a shared keyid
+    def delete_all(self, store_id):
+        query = self.client.query(kind='ItemList')
+        query.add_filter('Storeid', '=', store_id)
+
+        # Run the query and delete matching entities
+        for entity in query.fetch():
+            self.client.delete(entity.key)
+            print(f"Deleted entity with key: {entity.key}")

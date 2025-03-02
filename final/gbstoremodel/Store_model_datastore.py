@@ -177,3 +177,4 @@ class StoreModel():
         # Save the updated entity back to Datastore
         self.client.put(entity)
         return True
+    
