@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>New Item</h2>
+    <form class ="entryform" method="POST">
+        <p class="heading">Item Name: <input type=text name=ItemName></p>
+        <p class="heading">Item Description: <textarea rows=5 cols=50 name=ItemDesc></textarea></p></p>
+        <p><b>Gold:</b> <input type=number name=Gold></p>
+        <p class="heading"><input  type=submit value=Sign></p>
+    </form>
+{% endblock %}

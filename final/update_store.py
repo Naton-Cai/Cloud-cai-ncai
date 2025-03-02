@@ -4,7 +4,7 @@ import gbstoremodel
 
 class Update_store(MethodView):
     def get(self):
-        print(request.args['StoreName'])
+        #print(request.args['StoreName'])
         return render_template('update_store.html', key=request.args['key'], StoreName=request.args['StoreName'], StoreDesc=request.args['StoreDesc'], StoreKeepName=request.args['StoreKeepName'], StoreKeepDesc=request.args['StoreKeepDesc'], Gold=request.args['Gold'])
     
     def post(self):

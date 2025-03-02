@@ -16,7 +16,7 @@ class Home(MethodView):
         model = gbstoremodel.get_store_model()
         print("ACTION:",action)
         if action == 'Update':
-            print(request.form['StoreName'])
+            #print(request.form['StoreName'])
             return redirect(url_for('update_store',key=request.form['key'], StoreName=request.form['StoreName'], StoreDesc=request.form['StoreDesc'], StoreKeepName=request.form['StoreKeepName'], StoreKeepDesc=request.form['StoreKeepDesc'], Gold=request.form['Gold']))
         if action == 'Delete': 
             model.delete(request.form['key'])

@@ -47,7 +47,7 @@ def from_datastore(entity):
     return [entity['StoreName'],entity['StoreDesc'],entity['StoreKeepName'],entity['StoreKeepDesc'],entity['Gold'], entity.key.id]
 
 
-class storemodel():
+class StoreModel():
     def __init__(self):
         self.client = datastore.Client('cloud-cai-ncai')
 
