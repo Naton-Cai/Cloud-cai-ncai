@@ -52,9 +52,39 @@ class StoreModel():
         self.client = datastore.Client('cloud-cai-ncai')
 
     def select(self):
+        """
+        selects and returns all the store entries.
+
+        Args:
+            None
+
+        Returns:
+            A list of datastore store entries
+        Raises:
+            DatabaseError: If there is an issue with the database connection or insertion.
+        """
         query = self.client.query(kind = 'StoreList')
         entities = list(map(from_datastore,query.fetch()))
         return entities
+    
+    def select_Storeid(self, keyid):
+        """
+        selects and returns the store entry of matching keyid.
+
+        Args:
+            keyid (str): the id of the store.
+            Gold (str): The amount of gold available in the store.
+
+        Returns:
+            A database store entity
+        Raises:
+            DatabaseError: If there is an issue with the database connection or insertion.
+        """
+        client = datastore.Client()
+        key = self.client.key('StoreList', int(keyid))
+        entity = client.get(key)
+        return entity
+    
 
     #inserts a new entity
     def insert(self, StoreName, StoreDesc, StoreKeepName, StoreKeepDesc, Gold):
@@ -70,8 +100,7 @@ class StoreModel():
             URL (str): An optional URL related to the store.
 
         Returns:
-            None
-
+            Bool
         Raises:
             DatabaseError: If there is an issue with the database connection or insertion.
         """
@@ -177,4 +206,29 @@ class StoreModel():
         # Save the updated entity back to Datastore
         self.client.put(entity)
         return True
-    
+
+    def update_gold(self, keyid, Gold):
+        """
+        Updates an existing store entry by adding a gold amount in the database.
+
+        Args:
+            keyid (int or str): The unique identifier (key) of the store entry to be updated.
+            Gold (str, optional): The new amount of gold available in the store. Defaults to None.
+
+        Returns:
+            bool: True if the update was successful, False otherwise.
+
+        Raises:
+            DatabaseError: If there is an issue with the database connection or update.
+        """
+        key = self.client.key('StoreList', int(keyid))
+        entity = self.client.get(key)
+
+        if not entity:
+            # If the entity doesn't exist, return False
+            return False
+        print(int(Gold), Gold)
+        entity['Gold'] = max(entity['Gold']+int(Gold), 0)
+        # Save the updated entity back to Datastore
+        self.client.put(entity)
+        return True

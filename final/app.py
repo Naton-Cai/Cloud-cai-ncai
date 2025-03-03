@@ -24,12 +24,12 @@ app.add_url_rule('/update',
                  methods=['GET', 'POST'])
 
 # Dynamic Store Page
-app.add_url_rule('/store/<string:store_name>/<int:store_id>',
+app.add_url_rule('/store/<string:store_name>/<int:Storeid>',
                  view_func=Store.as_view('store'),
                  methods=['GET', 'POST'])
 
 # Dynamic Store Page
-app.add_url_rule('/store/<string:store_name>/<int:store_id>/new_item',
+app.add_url_rule('/store/<string:store_name>/<int:Storeid>/new_item',
                  view_func=New_Item.as_view('new_item'),
                  methods=['GET', 'POST'])
 

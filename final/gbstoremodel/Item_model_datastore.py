@@ -18,7 +18,20 @@ class ItemModel():
         entities = list(map(from_datastore,query.fetch()))
         return entities
     
+    
     def select_Storeid(self, storeid):
+        """
+        Retrieves all items associated with a given Store ID from the Datastore.
+
+        This method queries the Datastore for entities of kind 'ItemList' where the 'Storeid' 
+        matches the provided store ID.
+
+        Args:
+            storeid (int or str): The identifier of the store to filter items by.
+
+        Returns:
+            list: A list of entities that match the specified Store ID.
+        """
         client = datastore.Client()
         query = client.query(kind='ItemList')
         query.add_filter('Storeid', '=', storeid)
@@ -28,6 +41,21 @@ class ItemModel():
     
     #inserts a new entity
     def insert(self, ItemName, ItemDesc, Gold, Storeid):
+        """
+        Inserts a new entity into the Datastore.
+
+        This method creates a new entity with the given attributes and stores it in the Datastore 
+        under the kind 'ItemList'.
+
+        Args:
+            ItemName (str): The name of the item.
+            ItemDesc (str): A description of the item.
+            Gold (int or float): The cost of the item in gold.
+            Storeid (int or str): The identifier of the store associated with the item.
+
+        Returns:
+            bool: Returns True upon successful insertion of the entity.
+        """
         key = self.client.key('ItemList')
         rev = datastore.Entity(key)
         rev.update( {
@@ -42,7 +70,7 @@ class ItemModel():
     #deletes from the datastore based on the numerical id of the entity
     def delete(self, keyid):
         """
-        Deletes an entry from the database
+        Deletes an entry from the ItemList database
         :param keyid: String
         :return: None
         """
@@ -51,10 +79,19 @@ class ItemModel():
 
     #deletes all entries with a shared keyid
     def delete_all(self, store_id):
-        query = self.client.query(kind='ItemList')
-        query.add_filter('Storeid', '=', store_id)
+        """
+        Deletes all items associated with a given Store ID from the Datastore.
 
+        This method queries the Datastore for entities of kind 'ItemList' where the 'Storeid' 
+        matches the provided store ID. It then deletes all matching entities.
+
+        Args:
+            store_id (int or str): The identifier of the store for which all associated items should be deleted.
+        
+        """
+        query = self.client.query(kind='ItemList')
+        query.add_filter('Storeid', '=', int(store_id))
         # Run the query and delete matching entities
         for entity in query.fetch():
             self.client.delete(entity.key)
-            print(f"Deleted entity with key: {entity.key}")
+            #print(f"Deleted entity with key: {entity.key}")

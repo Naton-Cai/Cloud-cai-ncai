@@ -1,12 +1,35 @@
 {% extends "layout.html" %}
 {% block content %}
-<h1> {{store_name}}</h1> 
-<a href="{{store_id}}/new_item"> New Item </a><br>
+<h1>{{store_entry.StoreName}}</h1> 
+Current Gold: {{store_entry.Gold}} 
+<form method="POST">
+    <input type="hidden" name="action" value="Update">
+    <input type=number name=Gold>
+    <input type=hidden  name="storekey" value="{{store_entry.key.id}}">
+    <input type=submit value="Add/Subtract Gold">
+</form>
+
+<a href="{{store_entry.key.id}}/new_item"> New Item </a><br> 
+
     {% for entry in entries %}
     <div class=entry></div>
     <b>{{ entry.Itemname }}</b> <br>
     {{ entry.ItemDesc }} <br>
     <b>Gold:</b> {{ entry.Gold }}<br>
+
+    <form method="POST">
+        <input type="hidden" name="action" value="Delete">
+        <input type=hidden  name="key" value="{{entry.key}}">
+        <input type=submit value=Delete>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="action" value="Sell">
+        <input type=hidden  name="key" value="{{entry.key}}">
+        <input type=hidden  name="storekey" value="{{store_entry.key.id}}">
+        <input type="hidden" name="Gold" value="{{ entry.Gold }}">
+        <input type=submit value=Sell>
+    </form>
     </div>
     {% endfor %}
 

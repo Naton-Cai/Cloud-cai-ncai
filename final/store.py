@@ -3,15 +3,32 @@ from flask.views import MethodView
 import gbstoremodel
 
 class Store(MethodView):
-    def get(self, store_name, store_id):
-        model = gbstoremodel.get_item_model()
-        if not model:
-            print("FALSE")
-        print(store_name)
-        entries = [dict(Itemname=row[0], ItemDesc=row[1], Gold=row[2], key=row[3]) for row in model.select_Storeid(store_id)]
-        return render_template('store.html',entries=entries,store_name=store_name, store_id=store_id)
+    def get(self, store_name, Storeid):
+        itemmodel = gbstoremodel.get_item_model()
+        storemodel = gbstoremodel.get_store_model()
+        entries = [dict(Itemname=row[0], ItemDesc=row[1], Gold=row[2], key=row[4]) for row in itemmodel.select_Storeid(Storeid)]
+
+        store_entry =  storemodel.select_Storeid(Storeid)
+        return render_template('store.html',entries=entries, store_entry=store_entry)
     
-    def post(self, ItemName, ItemDesc, Gold, Storeid):
-        model = gbstoremodel.get_item_model()
-        entries = [dict(Itemname=row[0], ItemDesc=row[1], Gold=row[2], key=row[3]) for row in model.select()]
-        return render_template('store.html',entries=entries)
+    def post(self, store_name, Storeid):
+        itemmodel = gbstoremodel.get_item_model()
+        storemodel = gbstoremodel.get_store_model()
+
+        action = request.form.get('action', '')
+        print("ACTION:",action)
+        if action == 'Update':
+            #update the gold amount
+            storemodel.update_gold(request.form['storekey'], request.form['Gold'])
+        if action == 'Sell':
+            #delete the gold amount of the store before deleting the item
+            storemodel.update_gold(request.form['storekey'], request.form['Gold'])
+            itemmodel.delete(request.form['key'])
+        if action == 'Delete':
+            #delete the deleting the item
+            itemmodel.delete(request.form['key'])
+
+        entries = [dict(Itemname=row[0], ItemDesc=row[1], Gold=row[2], key=row[4]) for row in itemmodel.select()]
+
+        store_entry =  storemodel.select_Storeid(Storeid)
+        return render_template('store.html',entries=entries, store_entry=store_entry)
