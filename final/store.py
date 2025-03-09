@@ -27,6 +27,9 @@ class Store(MethodView):
         if action == 'Delete':
             #delete the deleting the item
             itemmodel.delete(request.form['key'])
+        if action == 'RandomItems':
+            #insert a number of random items pulled from the D&D API
+            itemmodel.insert_random_items(request.form['storekey'],request.form['count'])
 
         entries = [dict(Itemname=row[0], ItemDesc=row[1], Gold=row[2], key=row[4]) for row in itemmodel.select()]
 

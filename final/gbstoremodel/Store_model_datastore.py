@@ -137,7 +137,7 @@ class StoreModel():
             'Gold': Gold, 
             })
         self.client.put(rev)
-        return True
+        return rev.key.id
     
     #deletes from the datastore based on the numerical id of the entity
     def delete(self, keyid):

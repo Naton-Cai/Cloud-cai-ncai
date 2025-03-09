@@ -1,6 +1,7 @@
 from google.cloud import datastore
 import os
 import random
+import requests
 
 def from_datastore(entity):
         if not entity:
@@ -12,6 +13,13 @@ def from_datastore(entity):
 class ItemModel():
     def __init__(self):
         self.client = datastore.Client('cloud-cai-ncai')
+        self.urllist = []
+        for i in range(1,34):
+            response = requests.get("https://api.open5e.com/v1/magicitems/?format=json&page="+str(i))
+            if response.status_code == 200:
+                self.urllist.append(response.json()["results"])
+            else:
+                print(f"Error: {response.status_code}")
 
     def select(self):
         query = self.client.query(kind = 'ItemList')
@@ -57,7 +65,7 @@ class ItemModel():
             bool: Returns True upon successful insertion of the entity.
         """
         key = self.client.key('ItemList')
-        rev = datastore.Entity(key)
+        rev = datastore.Entity(key, exclude_from_indexes=("ItemDesc",))
         rev.update( {
             'ItemName': ItemName, 
             'ItemDesc': ItemDesc, 
@@ -66,6 +74,35 @@ class ItemModel():
             })
         self.client.put(rev)
         return True
+    
+    def insert_random_items(self, Storeid, count):
+        for i in range(int(count)):
+            #item = random.choice(data["results"])
+            item = random.choice(random.choice(self.urllist))
+
+            #generates the cost of the item based of the rarity of the item
+            match item["rarity"].lower():
+                case "common":
+                    gold = random.randrange(50,100)
+                    rarity = "Common"
+                case "uncommon":
+                    gold = random.randrange(101,500)
+                    rarity = "Uncommon"
+                case "rare":
+                    gold = random.randrange(501,5000)
+                    rarity = "Rare"
+                case "very rare":
+                    gold = random.randrange(5001,50000)
+                    rarity = "Very Rare"
+                case "legendary":
+                    gold = random.randrange(50000,100000)
+                    rarity = "Legendary"
+                case _:
+                    gold = 0
+                    rarity = "Unknown"
+            #insert the new item into the datastore
+            self.insert(item["name"]+" ("+rarity+" "+item["type"]+")", item["desc"], gold, Storeid)
+
     
     #deletes from the datastore based on the numerical id of the entity
     def delete(self, keyid):

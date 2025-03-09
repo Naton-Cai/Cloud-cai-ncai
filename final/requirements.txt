@@ -3,3 +3,4 @@ flask
 google-cloud-datastore
 google-generativeai
 rsa
+requests

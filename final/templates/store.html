@@ -9,13 +9,21 @@ Current Gold: {{store_entry.Gold}}
     <input type=submit value="Add/Subtract Gold">
 </form>
 
+<form method="POST">
+    <input type="hidden" name="action" value="RandomItems">
+    <input type=number name=count>
+    <input type=hidden  name="storekey" value="{{store_entry.key.id}}">
+    <input type=submit value="Add New Random Items">
+</form>
+
 <a href="{{store_entry.key.id}}/new_item"> New Item </a><br> 
 
     {% for entry in entries %}
-    <div class=entry></div>
-    <b>{{ entry.Itemname }}</b> <br>
-    {{ entry.ItemDesc }} <br>
-    <b>Gold:</b> {{ entry.Gold }}<br>
+    <p>
+    <div class=entry>
+        <b>{{ entry.Itemname }}</b> <br>
+        <p>{{ entry.ItemDesc }}</p>
+        <b>Gold:</b> {{ entry.Gold }}<br>
 
     <form method="POST">
         <input type="hidden" name="action" value="Delete">
@@ -31,6 +39,7 @@ Current Gold: {{store_entry.Gold}}
         <input type=submit value=Sell>
     </form>
     </div>
+    </p>
     {% endfor %}
 
 {% endblock %}
