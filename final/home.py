@@ -12,10 +12,11 @@ class Home(MethodView):
         """
         Accepts POST requests, and processes the form then call redirect to the update page or calls the delete function depending on the action type
         """
-        action = request.form.get('action', '')
         storemodel = gbstoremodel.get_store_model()
         itemmodel = gbstoremodel.get_item_model()
-        print("ACTION:",action)
+
+        action = request.form.get('action', '')
+        
         if action == 'Update':
             #print(request.form['StoreName'])
             return redirect(url_for('update_store',key=request.form['key'], StoreName=request.form['StoreName'], StoreDesc=request.form['StoreDesc'], StoreKeepName=request.form['StoreKeepName'], StoreKeepDesc=request.form['StoreKeepDesc'], Gold=request.form['Gold']))

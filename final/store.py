@@ -19,17 +19,17 @@ class Store(MethodView):
         print("ACTION:",action)
         if action == 'Update':
             #update the gold amount
-            storemodel.update_gold(request.form['storekey'], request.form['Gold'])
+            storemodel.update_gold(request.form['storekey'], int(request.form['Gold']))
         if action == 'Sell':
             #delete the gold amount of the store before deleting the item
-            storemodel.update_gold(request.form['storekey'], request.form['Gold'])
+            storemodel.update_gold(request.form['storekey'], int(request.form['Gold']))
             itemmodel.delete(request.form['key'])
         if action == 'Delete':
             #delete the deleting the item
             itemmodel.delete(request.form['key'])
         if action == 'RandomItems':
             #insert a number of random items pulled from the D&D API
-            itemmodel.insert_random_items(request.form['storekey'],request.form['count'])
+            itemmodel.insert_random_items(request.form['storekey'], min(int(request.form['count']), 25))
 
         entries = [dict(Itemname=row[0], ItemDesc=row[1], Gold=row[2], key=row[4]) for row in itemmodel.select()]
 

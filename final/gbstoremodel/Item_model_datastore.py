@@ -1,5 +1,4 @@
 from google.cloud import datastore
-import os
 import random
 import requests
 
@@ -9,10 +8,12 @@ def from_datastore(entity):
         if isinstance(entity, list):
             entity = entity.pop()
         return [entity['ItemName'],entity['ItemDesc'],entity['Gold'], entity['Storeid'], entity.key.id]
-
+    
 class ItemModel():
     def __init__(self):
         self.client = datastore.Client('cloud-cai-ncai')
+
+        #preload the data from the open5E API to avoid runtime issues
         self.urllist = []
         for i in range(1,34):
             response = requests.get("https://api.open5e.com/v1/magicitems/?format=json&page="+str(i))
@@ -64,6 +65,16 @@ class ItemModel():
         Returns:
             bool: Returns True upon successful insertion of the entity.
         """
+
+        if not ItemName:
+            ItemName = "DEFAULT NAME"
+        if not ItemDesc:
+            ItemDesc = "DEFAULT DESCRIPTION"
+        if not Gold:
+            Gold = 0
+        if not Storeid:
+            return False
+
         key = self.client.key('ItemList')
         rev = datastore.Entity(key, exclude_from_indexes=("ItemDesc",))
         rev.update( {
@@ -76,8 +87,30 @@ class ItemModel():
         return True
     
     def insert_random_items(self, Storeid, count):
+        """
+        Inserts a specified number of random items into the datastore for a given store.
+
+        Parameters:
+        Storeid (int/str): The identifier of the store where items will be inserted.
+        count (int): The number of random items to insert.
+
+        Behavior:
+        - Randomly selects an item from the available item list (`urllist`).
+        - Determines the item's cost based on its rarity:
+            - "Common": 50-100 gold
+            - "Uncommon": 101-500 gold
+            - "Rare": 501-5000 gold
+            - "Very Rare": 5001-50000 gold
+            - "Legendary": 50000-100000 gold
+            - Unknown rarity defaults to 0 gold.
+        - Formats the item's name with its rarity and type.
+        - Inserts the item into the datastore with its name, description, price, and store ID.
+
+        Note:
+        - Assumes `urllist` is a nested list of dictionaries containing item details.
+        - Uses the `insert` method to add items to the datastore.
+        """
         for i in range(int(count)):
-            #item = random.choice(data["results"])
             item = random.choice(random.choice(self.urllist))
 
             #generates the cost of the item based of the rarity of the item

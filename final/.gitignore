@@ -1,4 +1,5 @@
 env
 myenv
 entries.db
+test.py
 __pycache__

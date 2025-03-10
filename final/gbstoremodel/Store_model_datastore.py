@@ -51,6 +51,12 @@ class StoreModel():
     def __init__(self):
         self.client = datastore.Client('cloud-cai-ncai')
 
+        # Configure API key
+        genai.configure(api_key=os.getenv("GEMINIAPI"))
+        # Define the model
+        self.model = genai.GenerativeModel("gemini-2.0-flash")
+
+
     def select(self):
         """
         selects and returns all the store entries.
@@ -171,28 +177,24 @@ class StoreModel():
         key = self.client.key('StoreList', int(keyid))
         entity = self.client.get(key)
 
+
+        print(type(Gold))
         if not entity:
             # If the entity doesn't exist, return False
             return False
 
-        # Configure API key
-        genai.configure(api_key=os.getenv("GEMINIAPI"))
-
-        # Define the model
-        model = genai.GenerativeModel("gemini-2.0-flash")  # or "gemini-2.0-pro", "gemini-2.0-flash"
-
         # Generate an entry if an entry is empty
         if not StoreName:
-            response = model.generate_content("Generate one unique singular name for a D&D magic shop. Do not include text markdowns or generate an image..")
+            response = self.model.generate_content("Generate one unique singular name for a D&D magic shop. Do not include text markdowns or generate an image..")
             StoreName = response.text if response else "Default Magic Shop Name"
         if not StoreDesc:
-            response = model.generate_content("Generate a text description for a D&D magic shop named " + StoreName + ". Do not include text markdowns or generate an image.")
+            response = self.model.generate_content("Generate a text description for a D&D magic shop named " + StoreName + ". Do not include text markdowns or generate an image.")
             StoreDesc = response.text if response else "Default Magic Shop Description"
         if not StoreKeepName:
-            response = model.generate_content("Generate one unique singular name for a D&D magic shopkeeper for a D&D magic shop named " + StoreName + ". " + StoreDesc + " Do not include text markdowns or generate an image.")
+            response = self.model.generate_content("Generate one unique singular name for a D&D magic shopkeeper for a D&D magic shop named " + StoreName + ". " + StoreDesc + " Do not include text markdowns or generate an image.")
             StoreKeepName = response.text if response else "Default Magic Shop Keep Name"
         if not StoreKeepDesc:
-            response = model.generate_content("Generate a text description for a D&D magic shopkeeper named " + StoreKeepName + " with a diverse D&D race and who runs the D&D magic shop named " + StoreName + ". " + StoreDesc + " Do not include text markdowns or generate an image.")
+            response = self.model.generate_content("Generate a text description for a D&D magic shopkeeper named " + StoreKeepName + " with a diverse D&D race and who runs the D&D magic shop named " + StoreName + ". " + StoreDesc + " Do not include text markdowns or generate an image.")
             StoreKeepDesc = response.text if response else "Default Magic Shop Keep Description"
         if not Gold:
             Gold = random.randint(500, 50000) 
