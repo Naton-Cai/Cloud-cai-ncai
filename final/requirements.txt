@@ -1,4 +1,3 @@
-wheel
 flask
 gunicorn
 google-cloud-datastore

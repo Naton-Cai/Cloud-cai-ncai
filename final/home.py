@@ -18,7 +18,7 @@ class Home(MethodView):
         action = request.form.get('action', '')
         
         if action == 'Update':
-            #print(request.form['StoreName'])
+            #redirects to the update store page
             return redirect(url_for('update_store',key=request.form['key'], StoreName=request.form['StoreName'], StoreDesc=request.form['StoreDesc'], StoreKeepName=request.form['StoreKeepName'], StoreKeepDesc=request.form['StoreKeepDesc'], Gold=request.form['Gold']))
         if action == 'Delete':
             #delete the item entiries tied to the store before deleting the store

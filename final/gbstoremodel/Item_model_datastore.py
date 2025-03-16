@@ -13,7 +13,7 @@ class ItemModel():
     def __init__(self):
         self.client = datastore.Client('cloud-cai-ncai')
 
-        #preload the data from the open5E API to avoid runtime issues
+        #preload the data from the open5E API to avoid strain on runtime
         self.urllist = []
         for i in range(1,34):
             response = requests.get("https://api.open5e.com/v1/magicitems/?format=json&page="+str(i))
@@ -164,4 +164,3 @@ class ItemModel():
         # Run the query and delete matching entities
         for entity in query.fetch():
             self.client.delete(entity.key)
-            #print(f"Deleted entity with key: {entity.key}")
