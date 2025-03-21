@@ -1,1 +1,2 @@
 https://finalstore-244605400500.us-west1.run.app
+*Note: There is a notable cold start time due to the code pulling api data on initialization. Since Cloudrun remove idled instances, there might be a long initial start time*
