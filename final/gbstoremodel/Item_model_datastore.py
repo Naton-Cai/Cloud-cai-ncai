@@ -1,6 +1,7 @@
 from google.cloud import datastore
 import random
 import requests
+import os
 
 def from_datastore(entity):
         if not entity:
@@ -11,7 +12,7 @@ def from_datastore(entity):
     
 class ItemModel():
     def __init__(self):
-        self.client = datastore.Client('cloud-cai-ncai')
+        self.client = datastore.Client(os.getenv("PROJECTID"))
 
         #preload the data from the open5E API to avoid strain on runtime
         self.urllist = []
